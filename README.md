@@ -7,7 +7,7 @@
 
 Website IndoVenture: platform untuk menemukan dan merencanakan perjalanan ke destinasi wisata di Indonesia. Versi web ini melengkapi aplikasi mobile [IndoVenture (Android/Kotlin)](https://github.com/Jiiooo/Indoventure) dan [IndoVenture (Flutter)](https://github.com/Jiiooo/pbl_if14).
 
-**Demo:** https://indoventure-web.vercel.app
+**Demo:** https://indoventure-web.vercel.app (deploy otomatis dari branch `main` lewat Vercel)
 
 ## Screenshot
 
