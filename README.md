@@ -7,24 +7,33 @@
 
 Website IndoVenture: platform untuk menemukan dan merencanakan perjalanan ke destinasi wisata di Indonesia. Versi web ini melengkapi aplikasi mobile [IndoVenture (Android/Kotlin)](https://github.com/Jiiooo/Indoventure) dan [IndoVenture (Flutter)](https://github.com/Jiiooo/pbl_if14).
 
+**Demo:** https://indoventure-web.vercel.app
+
 ## Screenshot
+
+![Beranda](docs/screenshots/beranda.jpg)
 
 | Destinasi | Tentang |
 |:---:|:---:|
 | ![Destinasi](docs/screenshots/destinasi.jpg) | ![Tentang](docs/screenshots/tentang.jpg) |
 
-| Masuk |
-|:---:|
-| ![Masuk](docs/screenshots/login.jpg) |
+| Hubungi Kami | Masuk |
+|:---:|:---:|
+| ![Hubungi Kami](docs/screenshots/hubungi-kami.jpg) | ![Masuk](docs/screenshots/login.jpg) |
+
+| Daftar | Beranda di HP (375px) |
+|:---:|:---:|
+| ![Daftar](docs/screenshots/register.jpg) | <img src="docs/screenshots/beranda-hp.jpg" alt="Beranda di layar HP" width="260"> |
 
 ## Fitur
 
-- **Landing page dengan video latar** yang berganti otomatis dan kartu pintasan Rekomendasi, Trending, dan Destinasi.
-- **Halaman Destinasi, Tentang, dan Hubungi Kami** dengan navigasi antarhalaman (React Router).
-- **Halaman autentikasi:** masuk, daftar, dan lupa kata sandi (tampilan antarmuka).
-- **Chatbot mengambang** yang bisa digeser (react-draggable).
-- **Animasi dan carousel** dengan Framer Motion, Swiper, dan React Slick.
-- **Desain responsif** dengan Tailwind CSS.
+- **Beranda** dengan video latar bergantian (bisa dijeda, diam bila pengguna memilih gerak minimal) dan pencarian destinasi.
+- **Destinasi** dengan pencarian, saringan kategori, tautan ke Google Maps, dan formulir usulan destinasi.
+- **Tentang, Hubungi Kami, Masuk, Daftar, Lupa kata sandi,** serta halaman 404.
+- **Asisten wisata** mengambang yang menjawab dari data destinasi di aplikasi (pencocokan kata kunci, bukan AI).
+- **Responsif dan aksesibel:** label formulir, fokus keyboard terlihat, tautan lewati ke konten, teks alternatif gambar.
+
+> Semua formulir masih demo: isian divalidasi di browser, tetapi tidak dikirim atau disimpan.
 
 ## Tech Stack
 
@@ -32,7 +41,7 @@ Website IndoVenture: platform untuk menemukan dan merencanakan perjalanan ke des
 |---|---|
 | Frontend | React 18, Vite 5, React Router 6 |
 | Styling | Tailwind CSS, PostCSS, Autoprefixer |
-| UI & animasi | Framer Motion, Swiper, React Slick, Font Awesome, React Icons |
+| Ikon & huruf | React Icons (Phosphor), Plus Jakarta Sans (di-host sendiri) |
 | Backend (eksperimen) | Node.js, Express, MySQL |
 | Deploy | Vercel |
 
@@ -40,9 +49,10 @@ Website IndoVenture: platform untuk menemukan dan merencanakan perjalanan ke des
 
 ```
 frontend/            # Aplikasi React (Vite) yang di-deploy
-├── src/component/   # Navbar, Beranda, Tentang, Hubungi Kami, Chatbot
-├── src/layouts/     # Destinasi, Masuk, Daftar, Lupa kata sandi, Profil
-├── src/assets/      # Gambar dan video latar
+├── src/pages/       # Satu berkas per halaman
+├── src/components/  # Navbar, Footer, kartu foto, formulir, asisten
+├── src/data/        # Data destinasi
+├── src/assets/      # Foto, video latar, dan poster video
 └── vercel.json      # Rewrite SPA agar semua route mengarah ke index.html
 backend/             # Server Express + MySQL sederhana (belum dipakai frontend)
 ```
