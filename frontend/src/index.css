@@ -1,19 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-body {
-    font-family: 'Poppins', sans-serif;
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid theme("colors.sea");
+    outline-offset: 2px;
+  }
+  /* cincin fokus tetap terlihat di latar gelap */
+  .bg-ink :focus-visible,
+  .bg-sea :focus-visible {
+    outline-color: theme("colors.sky");
+  }
+  .bg-ink .bg-white :focus-visible {
+    outline-color: theme("colors.sea");
+  }
+  ::selection {
+    @apply bg-sky text-ink;
+  }
 }
-.text-darkBlue {
-    color: #1E3A8A; /* Warna biru tua */
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
   }
-  
-  .text-lightBlue {
-    color: #60A5FA; /* Warna biru muda */
+  .section {
+    @apply py-14 md:py-24;
   }
-  
-  
+  .head {
+    @apply mb-10 flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between;
+  }
+  .h1 {
+    @apply text-4xl font-extrabold leading-tight tracking-[-0.03em] md:text-6xl;
+  }
+  .h2 {
+    @apply text-3xl font-extrabold leading-tight tracking-[-0.02em] md:text-4xl;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold transition duration-150 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-sea text-white hover:bg-ink;
+  }
+  .btn-outline {
+    @apply border border-ink/25 bg-white text-ink hover:border-ink;
+  }
+  .btn-quiet {
+    @apply text-ink hover:bg-tint;
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-tint;
+  }
+  .link {
+    @apply inline-flex min-h-11 items-center font-semibold text-sea underline decoration-sea/40 underline-offset-4 hover:decoration-sea;
+  }
+  .link-light {
+    @apply inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline;
+  }
+  .field {
+    @apply min-h-11 rounded-xl border border-slate/50 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate;
+  }
+  .skip-link {
+    @apply absolute left-4 top-3 z-50 -translate-y-24 rounded-full bg-ink px-4 py-3 font-bold text-white focus:translate-y-0;
+  }
+}
+
+/* satu-satunya animasi masuk: teks hero */
+@media (prefers-reduced-motion: no-preference) {
+  .masuk {
+    animation: masuk 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+@keyframes masuk {
+  from {
+    transform: translateY(24px);
+    opacity: 0.2;
+  }
+}
