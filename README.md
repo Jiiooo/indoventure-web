@@ -37,6 +37,7 @@
 - [Tech stack](#-tech-stack)
 - [Getting started](#-getting-started)
 - [Project structure](#-project-structure)
+- [Database](#-database)
 - [Deployment](#-deployment)
 - [Roadmap and known limitations](#-roadmap-and-known-limitations)
 - [FAQ and troubleshooting](#-faq-and-troubleshooting)
@@ -233,12 +234,39 @@ frontend/               # The React (Vite) app that gets deployed
 ├── src/assets/         # Logo, photos, background videos, video posters
 └── vercel.json         # SPA rewrite: every route serves index.html
 backend/                # Small Express + MySQL server (not used by the frontend yet)
+db/
+├── db_indoventure.sql  # Original MariaDB schema (phpMyAdmin dump, June 2024)
+└── sample-data.sql     # The six website destinations as sample rows
 docs/
 ├── demo.gif            # Animated demo used in this README
 └── screenshots/        # Images used in this README
 ```
 
 </details>
+
+## 🗃️ Database
+
+The original project planned to serve destinations from MariaDB/MySQL. The schema is in [`db/db_indoventure.sql`](db/db_indoventure.sql), a phpMyAdmin dump from June 2024 (structure only):
+
+| Column | Type | Notes |
+|---|---|---|
+| `id_destination` | int, primary key | |
+| `destination_name` | varchar(100) | |
+| `destination_description` | text | |
+| `destination_address` | varchar(250) | |
+| `destination_image_1..3` | longblob | Up to three photos stored in the row |
+| `latitude`, `longitude` | double | Map position |
+
+[`db/sample-data.sql`](db/sample-data.sql) fills it with the six destinations shown on the site (public places, approximate coordinates, empty image blobs).
+
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS db_indoventure"
+mysql -u root -p db_indoventure < db/db_indoventure.sql
+mysql -u root -p db_indoventure < db/sample-data.sql
+```
+
+> [!NOTE]
+> The deployed site does not use this database yet: destinations come from `frontend/src/data/destinasi.js`, and `backend/server.js` still points at a placeholder `crud` database.
 
 ## 🌍 Deployment
 
@@ -261,7 +289,8 @@ The repository is connected to Vercel through its Git integration:
 - [x] Automatic deployment and PR previews on Vercel
 - [ ] Connect the forms to a real backend (today they are validated in the browser and nothing is sent or stored)
 - [ ] Real authentication for login and register
-- [ ] Wire up or remove `backend/` (an Express + MySQL stub that the frontend does not use)
+- [x] Publish the original database schema and sample data (`db/`)
+- [ ] Wire up or remove `backend/` (an Express + MySQL stub that the frontend does not use; point it at `db_indoventure`)
 - [ ] More destinations (only six are bundled)
 - [ ] Automated tests (the repo only has ESLint)
 
